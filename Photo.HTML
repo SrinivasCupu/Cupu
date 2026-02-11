@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Valentine’s Day ❤️</title>
+
+<style>
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page */
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: system-ui, Arial, sans-serif;
+  background: #ffe6ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Hearts */
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  text-align: center;
+  animation: floatUp linear infinite, blink 1.5s infinite alternate;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.heart span {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ff0055;
+  margin-bottom: -5px;
+}
+
+.heart div {
+  font-size: 24px;
+}
+
+/* Animations */
+@keyframes floatUp {
+  from { transform: translateY(100vh) scale(1); }
+  to { transform: translateY(-15vh) scale(1.4); }
+}
+
+@keyframes blink {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* Card */
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.95);
+  padding: 35px 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  max-width: 480px;
+  width: 90%;
+}
+
+/* Photo */
+.photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ff3366;
+  box-shadow: 0 0 20px rgba(255,51,102,0.6);
+  margin-bottom: 15px;
+}
+
+/* Text */
+h1 {
+  font-size: 32px;
+  color: #ff3366;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 17px;
+  color: #444;
+  margin-bottom: 15px;
+}
+
+/* Surprise Button */
+.surprise-btn {
+  background: #ff3366;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.surprise-btn:hover {
+  background: #ff004c;
+  transform: scale(1.05);
+}
+
+/* Hidden Message */
+.surprise-box {
+  display: none;
+  margin-top: 15px;
+  background: #fff0f5;
+  padding: 15px;
+  border-radius: 15px;
+  color: #ff3366;
+  font-weight: bold;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.signature {
+  margin-top: 15px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<div class="hearts" id="hearts"></div>
+
+<!-- Card -->
+<div class="card">
+
+  <!-- Her Photo -->
+  <img src="her-photo.jpg" class="photo" alt="My Love">
+
+  <h1>❤️ Happy Valentine’s Day, Cupu ❤️</h1>
+
+  <p>
+    Every heartbeat whispers your name…<br>
+    Cupu 💖 <br>
+    We Made Hriday ✨
+  </p>
+
+  <!-- Surprise Button -->
+  <button class="surprise-btn" onclick="showSurprise()">
+   ❤️  Message
+  </button>
+
+  <!-- Hidden Message -->
+  <div class="surprise-box" id="surprise">
+    💌 You are my today, my tomorrow, and my forever.<br>
+    I love you endlessly ❤️
+  </div>
+
+  <div class="signature">Forever yours ✨</div>
+
+</div>
+
+<script>
+
+/* Hearts Generator */
+const heartsContainer = document.getElementById("hearts");
+const heartCount = 90;
+
+for (let i = 0; i < heartCount; i++) {
+
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const text = document.createElement("span");
+  text.innerText = "Cupu";
+
+  const emoji = document.createElement("div");
+  emoji.innerText = "❤️";
+
+  heart.appendChild(text);
+  heart.appendChild(emoji);
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  const size = Math.random() * 14 + 18;
+  emoji.style.fontSize = size + "px";
+
+  const duration = Math.random() * 14 + 8;
+  heart.style.animationDuration = duration + "s";
+
+  heart.style.animationDelay = Math.random() * 10 + "s";
+
+  heartsContainer.appendChild(heart);
+}
+
+/* Surprise Button */
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
